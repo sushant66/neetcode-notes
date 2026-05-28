@@ -15,11 +15,11 @@ Use this when left and right pointers move toward each other while tracking maxi
 ## Algorithm
 1. If `height` is empty, return `0`.
 2. Set `l = 0` and `r = len(height) - 1`.
-3. Set `leftMax = height[l]` and `rightMax = height[r]`.
+3. Set `leftMax = 0` and `rightMax = 0`.
 4. Set `res = 0`.
-5. While `l < r`, compare `leftMax` and `rightMax`.
-6. If `leftMax < rightMax`, move `l` right, update `leftMax`, and add `leftMax - height[l]`.
-7. Otherwise, move `r` left, update `rightMax`, and add `rightMax - height[r]`.
+5. While `l < r`, compare `height[l]` and `height[r]`.
+6. If `height[l] <= height[r]`, update `leftmax`, add `leftmax - height[l]` and move `l` right.
+7. Otherwise, update `rightMax`, and add `rightMax - height[r]` and move `r` to left.
 8. Return `res`.
 
 ## Why This Works
